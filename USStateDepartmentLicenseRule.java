@@ -154,6 +154,14 @@ public class USStateDepartmentLicenseRule extends GenericRule
                 return;
             }
             dbrExporterEmsExptxPtnr = aTransPtnrMgr.GetExporter(aExptxKey.GetKey());
+            if (dbrExporterEmsExptxPtnr == null)
+            {
+                aExporterPtnrTypeDesc = ECUtils.getExporter();
+                ECUtils.CreateRexMessage(aRuleExecInfo, ECUtils.GetSetID((String)aExptxKey.GetColumnValue("exptx_type")),
+                                USStateDepartmentLicenseRule.MSG_NO_EXPORTER, aExptxKey,
+                                new Object[]{aExporterPtnrTypeDesc.partnerType});
+                return;
+            }
             //TSELogMgr.WriteDebugToLog(CLASS_NAME + " dbrExporterEmsExptxPtnr  " + dbrExporterEmsExptxPtnr, SystemLogData.GROUP_EXPORT_COMPLIANCE_US);
             aExpCtryCode = (String)dbrExporterEmsExptxPtnr.GetColumnValue("ctry_code");
             if ((aExpCtryCode == null || (aExpCtryCode.equals(""))) || (!ECUtils.ValidateCountry(aConnection , aExpCtryCode ,(String)aExptxKey.GetColumnValue("sub_org"))))
@@ -175,6 +183,14 @@ public class USStateDepartmentLicenseRule extends GenericRule
 				// get the current ult cons record for this item and validate
 				// the country code
 				dbrUltConsEmsExptxPtnr = aTransPtnrMgr.GetUltimateConsignee(aItemRecord.GetKey());
+                    if (dbrUltConsEmsExptxPtnr == null)
+                    {
+                        aUltConsPtnrTypeDesc = ECUtils.getUltimateConsignee();
+                        ECUtils.CreateRexMessage(aRuleExecInfo, ECUtils.GetSetID((String)aExptxKey.GetColumnValue("exptx_type")),
+                                USStateDepartmentLicenseRule.MSG_NO_ULTIMATE_CONSIGNEE, aItemRecord.GetKey(),
+                                new Object[]{aUltConsPtnrTypeDesc.partnerType});
+                        continue;
+                    }
                     aUCCtryCode = (String)dbrUltConsEmsExptxPtnr.GetColumnValue("ctry_code");
                     if ((aUCCtryCode == null || (aUCCtryCode.equals(""))) || (!ECUtils.ValidateCountry(aConnection , aUCCtryCode ,(String)aExptxKey.GetColumnValue("sub_org"))))
                     {
