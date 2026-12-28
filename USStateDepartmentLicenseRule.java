@@ -287,7 +287,7 @@ public class USStateDepartmentLicenseRule extends GenericRule
 
 
                             aVResults = EntityManager.ExecuteQuerySelect(aSqlRetrievedValues, aSqlInput, pContainer.GetPreferredConnection());
-                            if (aVResults != null || aVResults.size() > 0)
+                            if (aVResults != null && aVResults.size() > 0)
                             {
                                 Number aCount = ((Number)((DBRecord)aVResults.elementAt(0)).GetColumnValue("count"));
                                 if (aCount != null && aCount.intValue() > 0)

@@ -20,4 +20,8 @@ public class CacheConfigException extends VasteraException {
 	public CacheConfigException() {
 		super("Cache configuration missing, check client.cfg");
 	}
+
+	public CacheConfigException(String message) {
+		super(message);
+	}
 }

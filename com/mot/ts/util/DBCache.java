@@ -68,6 +68,9 @@ public class DBCache {
 
 			// retrieve config variable
 			Vector cacheArrayVector = SLGate.m_Config.GetArrayProperty("MOT_CACHE");
+			if (cacheArrayVector == null) {
+				throw new CacheConfigException("MOT_CACHE configuration property is missing or null (check MOT.cfg)");
+			}
 			m_dBCacheArray = new dBCache[cacheArrayVector.size()];
 
                         m_Log.logDebug("cacheArrayVector.size(): " + cacheArrayVector.size(), 1);
@@ -113,6 +116,7 @@ public class DBCache {
 		} catch (Exception e) {
 			e.printStackTrace();
 			m_Log.logError(e, 1);
+			throw e;
 		}
 	}
 
@@ -141,6 +145,11 @@ public class DBCache {
 		
 		m_Log.logEntry(methodName, 1);
 		m_Log.logDebug("CacheName:" + cacheName + "|Lookup:" + lookupValue, 1);
+		if (m_dBCacheArray == null) {
+			String err = "DBCache caches not loaded (m_dBCacheArray is null); ensure loadAllCaches() succeeded";
+			m_Log.logDebug(err, 1);
+			throw new IllegalStateException(err);
+		}
                 m_Log.logDebug("1. m_dBCacheArray.length",1);
                 m_Log.logDebug("1. m_dBCacheArray.length:" + m_dBCacheArray.length, 1);
                 m_Log.logDebug("1a. m_dBCacheArray.length",1);
@@ -195,6 +204,11 @@ public class DBCache {
 
 		m_Log.logEntry(methodName, 1);
 		m_Log.logDebug( "CacheName:" + cacheName + "|Lookup:" + lookupValue, 1);
+		if (m_dBCacheArray == null) {
+			String err = "DBCache caches not loaded (m_dBCacheArray is null); ensure loadAllCaches() succeeded";
+			m_Log.logDebug(err, 1);
+			throw new IllegalStateException(err);
+		}
                 m_Log.logDebug("2. m_dBCacheArray.length",1);
                 m_Log.logDebug("2. m_dBCacheArray.length:" + m_dBCacheArray.length, 1);
                 m_Log.logDebug("2a. m_dBCacheArray.length",1);
@@ -244,6 +258,11 @@ public class DBCache {
 
 		m_Log.logEntry(methodName, 1);
 		m_Log.logDebug( "CacheName:" + cacheName + "|Lookup:" + lookupValue, 1);
+		if (m_dBCacheArray == null) {
+			String err = "DBCache caches not loaded (m_dBCacheArray is null); ensure loadAllCaches() succeeded";
+			m_Log.logDebug(err, 1);
+			throw new IllegalStateException(err);
+		}
                 m_Log.logDebug("3. m_dBCacheArray.length",1);
                 m_Log.logDebug("3. m_dBCacheArray.length:" + m_dBCacheArray.length, 1);
                 m_Log.logDebug("3a. m_dBCacheArray.length",1);
